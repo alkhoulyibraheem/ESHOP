@@ -1,0 +1,40 @@
+button {
+    background-color: #ba005c !important; /* الزهري الغامق */
+    background-image: none !important;
+    border-radius: 50px !important;
+    width: 120px;
+    height: 40px;
+    color: white; /* لون الخط */
+    display: flex;           /* لتفعيل Flexbox */
+    align-items: center;     /* توسيط المحتوى عموديًا */
+    justify-content: center; /* توسيط المحتوى أفقيًا */
+    gap: 5px; 
+    
+}
+mat-paginator {
+  font-size: 16px; /* حجم الخط */
+  font-weight: 500; /* (اختياري) لجعل الخط أوضح */
+}
+
+ .custom .mat-mdc-text-field-wrapper {
+    height: 43px !important;
+    width: 160% !important;
+    margin-left: -40% !important;
+    padding-bottom: -15px !important;
+    font-size: large !important;
+  }
+
+  .custom .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+  }
+  #clearSearch{
+    background-color: transparent !important;
+    width: 50px;
+    height: 20px;
+    color: #3A3A3A;
+    justify-content: flex-end;
+
+  }
+
+
+  

@@ -1,0 +1,21 @@
+@if(product){
+  <mat-card class="cursor-pointer">
+    <div
+      class="flex justify-center items-center h-96 p-2 bg-white rounded-b-none rounded-2xl">
+      <img src="{{ product.pictureUrl }}" alt="{{ product.name }}" class="cursor-pointer" [routerLink]="['/catalog/product', product.id]"/>
+    </div>
+    <mat-card-content class="mt-2">
+      <p class="text-md font-bold uppercase">
+        {{ product.name | slice : 0 : 32 }}
+      </p>
+      <p class="text-md text-gray-600">{{ product.price / 100 }} EGP</p>
+    </mat-card-content>
+    <mat-card-actions class="flex justify-between uppercase">
+      <button mat-button [routerLink]="['/catalog/product', product.id]">view details <mat-icon>preview</mat-icon></button>
+      <button mat-button (click)="cartservice.addItemToCart(product)">
+        <mat-icon>add_shopping_cart</mat-icon>
+        Add to cart
+      </button>
+    </mat-card-actions>
+  </mat-card>
+}

@@ -1,0 +1,52 @@
+<mat-toolbar color="primary" class="border-b shadow-md p-3 ">
+  <div
+    class="flex align-middle items-center justify-between w-full max-w-screen-2xl mx-auto"
+  >
+    <a routerLink="/" class="text-3xl font-bold uppercase cursor-pointer">
+      <mat-icon class="font-bold">shopping_cart</mat-icon>Eshop
+    </a>
+    <nav class="flex gap-4 my-2 uppercase text-2xl ml-6 font-medium">
+      <button routerLink="/catalog"  routerLinkActive="active">CATALOG</button>
+      <button routerLink="/offers" routerLinkActive="active">OFFERS</button>
+      <button routerLink="/contact" routerLinkActive="active">CONTACT</button>
+      <button routerLink="/admin" routerLinkActive="active">Admin</button>
+    </nav>
+    <div class="flex gap-5 align-middle uppercase mt-1">
+      <button matBadge={{cartser.itemCount()}} class="custom-badge mt-1" routerLink="/cart">
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+      <div>
+        @if(AccountService.currentUser()){
+          <button [matMenuTriggerFor]="menu" class="text-base" mat-button>
+          <mat-icon>arrow_drop_down</mat-icon>
+          <span>{{ AccountService.currentUser()?.firstName }}</span>
+        </button>
+
+        }
+        @else{
+            <button routerLink="/Account/Login" mat-button class ="font-base">Login</button>
+            <button routerLink="/Account/Register" mat-button class ="font-base">Register</button>
+        }
+        
+      </div>
+    </div>
+  </div>
+</mat-toolbar>
+@if (loadingser.Loading| async) {
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+}
+<mat-menu #menu="matMenu" class="px-6">
+  <button mat-menu-item routerLink="/cart">
+    <mat-icon class="text-2xl leading-none">shopping_cart</mat-icon>
+    My cart
+  </button>
+  <button mat-menu-item routerLink="/Order">
+    <mat-icon class="text-2xl leading-none">list</mat-icon>
+    My orders
+  </button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon class="text-2xl leading-none">logout</mat-icon>
+    Logout
+  </button>
+</mat-menu>

@@ -1,0 +1,21 @@
+using System;
+using core.Entities;
+using core.Interface;
+
+namespace core.OrderAggregate;
+
+public class Order : BaseEntity, IDtoConvertible
+{
+    public DateTime OrderDate { get; set; } = DateTime.UtcNow;
+    public required string BuyerEmail { get; set; }
+    public ShippingAddress ShippingAddress { get; set; } = null!;
+    public DeliveryMethod DeliveryMethod { get; set; } = null!;
+    public PaymentSummry PaymentSummary { get; set; } = null!;
+    public List<OrderItem> OrderItems { get; set; } = [];
+    public decimal Subtotal { get; set; }
+    public decimal Discount { get; set; }
+    public OrderStutas Status { get; set; } = OrderStutas.Pending;
+    public required string PaymentIntentId { get; set; }
+    public decimal GetTotal() => Subtotal - (Discount*100) + (DeliveryMethod.Price*100);
+
+}

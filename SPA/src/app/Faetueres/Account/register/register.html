@@ -1,0 +1,67 @@
+<mat-card class="max-w-lg mx-auto mt-28 p-4 bg-white">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <div class="text-center mb-4">
+      <p class="text-3xl font-semibold">Register</p>
+    </div>
+    <mat-form-field appearance="outline" class="w-full ">
+      <input
+        formControlName="firstName"
+        type="text"
+        placeholder="First name"
+        matInput
+      />
+      @if(registerForm.get('firstName')?.hasError('required')){
+      <mat-error class="text-sm font-semibold">First name is required.</mat-error>
+    }
+    </mat-form-field>
+    
+    <mat-form-field appearance="outline" class="w-full mb-2">
+      <input
+        formControlName="lastName"
+        type="text"
+        placeholder="Last name"
+        matInput
+      />
+       @if(registerForm.get('lastName')?.hasError('required')){
+      <mat-error class="text-sm font-semibold">Last name is required.</mat-error>
+    }
+    </mat-form-field>
+   
+    <mat-form-field appearance="outline" class="w-full mb-2">
+      <input
+        formControlName="email"
+        type="email"
+        placeholder="Email"
+        matInput
+      />
+      @if(registerForm.get('email')?.hasError('required')){
+      <mat-error class="text-sm font-semibold">Email is required.</mat-error>
+    }
+    @if(registerForm.get('email')?.hasError('email')){
+      <mat-error class="text-sm font-semibold">Please enter a valid email address.</mat-error>
+    }
+    </mat-form-field>
+    
+    <mat-form-field appearance="outline" class="w-full mb-2">
+      <input
+        formControlName="password"
+        type="password"
+        placeholder="Password"
+        matInput
+      />
+
+      @if(registerForm.get('password')?.hasError('required')){
+      <mat-error class="text-sm font-semibold">Password is required.</mat-error>
+
+    }
+    @if(registerForm.get('password')?.hasError('pattern')){
+      <mat-error class="text-sm font-semibold">Password does not meet the required pattern.</mat-error>
+    }
+    </mat-form-field>
+    
+    <button mat-flat-button type="submit" class="w-full py-1 text-base"
+      [disabled]="registerForm.invalid">
+      Register
+    </button>
+  </form>
+</mat-card>

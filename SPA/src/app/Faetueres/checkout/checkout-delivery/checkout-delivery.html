@@ -1,0 +1,23 @@
+<div class="w-full">
+  <mat-radio-group
+  [value]="cartser.selectedDeliveryMethodId()?.id"
+    (change)="updateDiliveryMethod($event.value)"
+  class="grid grid-cols-2 gap-4 mt-2">
+    @for (method of CheckoutSer.DelvieryMethods; track method.id) {
+    <label
+      class="p-3 border border-gray-200 cursor-pointer w-full h-full hover:bg-purple-100"
+    >
+      <mat-radio-button 
+      [checked]="method === cartser.selectedDeliveryMethodId()"
+      [value]="method"
+      class="w-full h-full">
+        <div class="flex flex-col w-full h-full">
+          <strong>{{ method.name }} - {{ method.price }} EGP</strong>
+          <span class="text-base">{{ method.description }}</span>
+          <span class="text-base">{{ method.deliveryTime }} days</span>
+        </div>
+      </mat-radio-button>
+    </label>
+    }
+  </mat-radio-group>
+</div>

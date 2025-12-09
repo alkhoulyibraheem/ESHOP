@@ -1,0 +1,49 @@
+<div class="flex w-full gap-4">
+  <div class="w-3/4">
+    <mat-stepper 
+    [linear]="true"
+    (selectionChange)="OnStepeChange($event)"
+    #stepper class="space-y-4 rounded-lg border border-gray-200 bg-white shadow-sm">
+      
+        <mat-step label="Address" [completed]="completionStauts().Address">
+            <div id="address-element" class="mt-2">
+            </div>
+            <div class="flex justify-end mt-1">
+                <mat-checkbox
+                [checked]="isDefaultAddress" 
+                (change)="toggleDefaultAddress($event)"
+                >Save this address for future orders</mat-checkbox>
+              </div>
+            <div class = "flax justify-between mb-6">
+                <button mat-button  routerLink="/catalog" class="text-base" >countinue shopping</button>
+                <button [disabled]="!completionStauts().Address" mat-button class="text-base" matStepperNext>Next</button>
+            </div>
+        </mat-step>
+        <mat-step label="Shipping" [completed]="completionStauts().shipping">
+          <app-checkout-delivery (shpippingComplite)="handelshippingChange($event)"></app-checkout-delivery>
+          <div class = "flax justify-between mb-6">
+                <button mat-button class="text-base" matStepperPrevious>Back</button>
+                <button [disabled]="!completionStauts().shipping" mat-button class="text-base" matStepperNext>Next</button>
+            </div> 
+        </mat-step>
+        <mat-step label="Payment" [completed]="completionStauts().payment">
+            <div id="payment-element" class="mt-2">
+            </div>
+            <div class = "flax justify-between mb-6">
+                <button mat-button class="text-base" matStepperPrevious>Back</button>
+                <button [disabled]="!completionStauts().payment" mat-button class="text-base" matStepperNext>Next</button>
+            </div>
+        </mat-step>
+        <mat-step label="confirmation" >
+            <app-checkout-review [confirmationToken]="comformationToken"></app-checkout-review>
+            <div class = "flax justify-between mb-6">
+                <button mat-button class="text-base" matStepperPrevious>Back</button>
+                <button (click)="checkout(stepper)" mat-button class="text-base" matStepperNext>pay {{CartSer.totals()?.total}} EGP</button>
+            </div>
+        </mat-step>
+    </mat-stepper>
+  </div>
+  <div class="w-1/4">
+    <app-oder-summary></app-oder-summary>
+  </div>
+</div>

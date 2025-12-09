@@ -1,0 +1,12 @@
+D:\ESHOP\core\bin\Debug\net9.0\core.deps.json
+D:\ESHOP\core\bin\Debug\net9.0\core.dll
+D:\ESHOP\core\bin\Debug\net9.0\core.pdb
+D:\ESHOP\core\obj\Debug\net9.0\core.GeneratedMSBuildEditorConfig.editorconfig
+D:\ESHOP\core\obj\Debug\net9.0\core.AssemblyInfoInputs.cache
+D:\ESHOP\core\obj\Debug\net9.0\core.AssemblyInfo.cs
+D:\ESHOP\core\obj\Debug\net9.0\core.csproj.CoreCompileInputs.cache
+D:\ESHOP\core\obj\Debug\net9.0\core.dll
+D:\ESHOP\core\obj\Debug\net9.0\refint\core.dll
+D:\ESHOP\core\obj\Debug\net9.0\core.pdb
+D:\ESHOP\core\obj\Debug\net9.0\ref\core.dll
+D:\ESHOP\core\obj\Debug\net9.0\core.csproj.AssemblyReference.cache

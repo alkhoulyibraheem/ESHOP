@@ -1,0 +1,44 @@
+using System.Security.Authentication;
+using System.Security.Claims;
+using core.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
+namespace API.Extantions;
+
+public static class UserExtantion
+{
+    public static async Task<AppUser> GetUserByEmail(this UserManager<AppUser> userManager,
+            ClaimsPrincipal user)
+    {
+        var userToReturn = await userManager.Users.FirstOrDefaultAsync(u =>
+            u.Email == user.GetEmail());
+
+        if (userToReturn == null) throw new AuthenticationException("User not found");
+
+        return userToReturn;
+    }
+
+    public static string GetEmail(this ClaimsPrincipal user)
+    {
+        var email = user.FindFirstValue(ClaimTypes.Email);
+        if (email == null)
+            throw new AuthenticationException("Email claim not found");
+
+        return email;
+    }
+
+
+    public static async Task<AppUser> GetUserByEmailWithAddress(this UserManager<AppUser> userManager, ClaimsPrincipal user)
+    {
+        var userToReturn = await userManager.Users
+        .Include(u => u.Address)
+        .FirstOrDefaultAsync(u =>
+            u.Email == user.GetEmail());
+
+        if (userToReturn == null) throw new AuthenticationException("User not found");
+
+        return userToReturn;
+    }
+
+}

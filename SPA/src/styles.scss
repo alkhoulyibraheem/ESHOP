@@ -1,0 +1,48 @@
+@use '@angular/material' as mat;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$rose-palette,
+      tertiary: mat.$violet-palette,
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0
+  ));
+}
+body {
+  background: var(--mat-toolbar-container-background-color, var(--mat-sys-surface));
+}
+:root {
+  @include mat.paginator-overrides(
+    (
+      select-trigger-text-size: text-base,
+      container-size: text-base,
+    )
+  );
+}
+body, .container-fluid {
+  padding-top: 30px; /* نفس ارتفاع ال header */
+}
+.snackbar-error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--mat-sys-primary),
+      supporting-text-weight: 500,
+      button-color: var(--mat-sys-surface),
+    )
+  );
+}
+
+.snackbar-success {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: green,
+      supporting-text-weight: 500,
+      button-color: var(--mat-sys-surface),
+    )
+  );
+}

@@ -1,0 +1,70 @@
+@if (product) {
+<section class="py-4">
+  <div class="max-w-screen-2xl px-4 mx-auto">
+    <div class="grid grid-cols-2 gap-8">
+      <div
+        class="max-w-screen-2xl w-full mx-auto bg-white border-2 border-solid p-2 rounded-xl"
+        style="border-color: var(--mat-sys-primary)"
+      >
+        <img
+          class="mx-auto"
+          src="{{ product.pictureUrl }}"
+          alt="product image"
+        />
+      </div>
+
+      <div>
+        <p class="text-3xl font-bold text-gray-900">
+          {{ product.name }}
+        </p>
+        @if(quantityInCart > 0) {
+        <p class="text-gray-500">Quantity in cart: {{ quantityInCart }}</p>
+        }
+        <div class="flex items-center gap-4 mt-4">
+          <p class="text-2xl font-extrabold text-gray-900">
+            {{ product.price / 100 }} EGP
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4 mt-6 ml-7">
+  <mat-form-field appearance="outline" class="!m-0 w-40 flex-shrink-0">
+    <input
+      matInput
+      type="number"
+      min="0"
+      placeholder="Enter quantity..."
+      class="text-center"
+      [(ngModel)]="quantity"
+    />
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    color="primary"
+    class="text-base flex items-center justify-center gap-2 h-[56px]"
+    (click)="updateCart()"
+  >
+    <mat-icon>shopping_cart</mat-icon>
+    {{getButtonText()}}
+  </button>
+</div>
+
+
+        <mat-divider></mat-divider>
+
+        <p class="mt-6 text-gray-500">
+          {{ product.description }}
+        </p>
+      </div>
+    </div>
+    <button
+      routerLink="/"
+      mat-flat-button
+      class="ml-2 mt-3 bg-orange-600 text-base"
+    >
+      <mat-icon>arrow_back</mat-icon>
+      Back to catalog
+    </button>
+  </div>
+</section>
+}

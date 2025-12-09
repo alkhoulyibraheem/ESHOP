@@ -1,0 +1,15 @@
+D:\ESHOP\infrastructure\bin\Debug\net9.0\infrastructure.deps.json
+D:\ESHOP\infrastructure\bin\Debug\net9.0\infrastructure.dll
+D:\ESHOP\infrastructure\bin\Debug\net9.0\infrastructure.pdb
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.AssemblyInfoInputs.cache
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.AssemblyInfo.cs
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.csproj.CoreCompileInputs.cache
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.dll
+D:\ESHOP\infrastructure\obj\Debug\net9.0\refint\infrastructure.dll
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.pdb
+D:\ESHOP\infrastructure\obj\Debug\net9.0\ref\infrastructure.dll
+D:\ESHOP\infrastructure\bin\Debug\net9.0\core.dll
+D:\ESHOP\infrastructure\bin\Debug\net9.0\core.pdb
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastructure.csproj.AssemblyReference.cache
+D:\ESHOP\infrastructure\obj\Debug\net9.0\infrastr.D83B591B.Up2Date
